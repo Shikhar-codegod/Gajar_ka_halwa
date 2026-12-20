@@ -1,0 +1,496 @@
+{
+ "f_0001.jpg": {
+  "labels": [
+   "Adult",
+   "Female",
+   "Person",
+   "Woman",
+   "Chef",
+   "Head",
+   "Face",
+   "Pen",
+   "Food",
+   "Food Presentation"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0002.jpg": {
+  "labels": [
+   "Adult",
+   "Female",
+   "Person",
+   "Woman",
+   "Chef",
+   "Face",
+   "Head",
+   "Cup"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0004.jpg": {
+  "labels": [
+   "Cooking",
+   "Mashing Food",
+   "Food"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0005.jpg": {
+  "labels": [
+   "Cooking Pan",
+   "Cookware",
+   "Frying Pan",
+   "Electrical Device",
+   "Switch",
+   "Cooking",
+   "Sauteing",
+   "Medication",
+   "Pill"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0006.jpg": {
+  "labels": [
+   "Cup",
+   "Disposable Cup",
+   "Cooking",
+   "Food"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0008.jpg": {
+  "labels": [
+   "Cooking Pan",
+   "Cookware",
+   "Frying Pan",
+   "Cooking",
+   "Sauteing"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0009.jpg": {
+  "labels": [
+   "Cooking Pan",
+   "Cookware",
+   "Electrical Device",
+   "Switch",
+   "Cooking",
+   "Person",
+   "Food",
+   "Fruit",
+   "Pineapple",
+   "Plant",
+   "Produce",
+   "Sauteing",
+   "Cooktop",
+   "Indoors",
+   "Kitchen"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0010.jpg": {
+  "labels": [
+   "Cooking",
+   "Sauteing",
+   "Electrical Device",
+   "Switch",
+   "Cutlery",
+   "Spoon",
+   "Mashing Food",
+   "Food",
+   "Stirring Food",
+   "Fruit",
+   "Pineapple",
+   "Plant",
+   "Produce",
+   "Person",
+   "Accessories",
+   "Bag",
+   "Handbag"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0011.jpg": {
+  "labels": [
+   "Cooking",
+   "Sauteing",
+   "Food",
+   "Stirring Food",
+   "Electrical Device",
+   "Switch"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0012.jpg": {
+  "labels": [
+   "Cooking",
+   "Food",
+   "Beverage",
+   "Milk",
+   "Boiling"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0013.jpg": {
+  "labels": [
+   "Cooking",
+   "Food",
+   "Stirring Food",
+   "Electrical Device",
+   "Switch"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0014.jpg": {
+  "labels": [
+   "Cooktop",
+   "Indoors",
+   "Kitchen",
+   "Cooking",
+   "Sauteing",
+   "Electrical Device",
+   "Switch",
+   "Food"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0015.jpg": {
+  "labels": [
+   "Electrical Device",
+   "Switch",
+   "Cooking",
+   "Food",
+   "Fruit",
+   "Pineapple",
+   "Plant",
+   "Produce"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0017.jpg": {
+  "labels": [
+   "Cooking",
+   "Food"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0019.jpg": {
+  "labels": [
+   "Cooking",
+   "Food",
+   "Stirring Food"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0020.jpg": {
+  "labels": [
+   "Adult",
+   "Female",
+   "Person",
+   "Woman",
+   "Head",
+   "Face"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0021.jpg": {
+  "labels": [
+   "Adult",
+   "Female",
+   "Person",
+   "Woman",
+   "Head",
+   "Face",
+   "Body Part",
+   "Finger",
+   "Hand",
+   "Happy",
+   "Smile"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0023.jpg": {
+  "labels": [
+   "Electrical Device",
+   "Switch",
+   "White Board",
+   "Food",
+   "Egg",
+   "Poached Egg",
+   "Cooking Pan",
+   "Cookware",
+   "Fruit",
+   "Pineapple",
+   "Plant",
+   "Produce"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0024.jpg": {
+  "labels": [
+   "Cooktop",
+   "Indoors",
+   "Kitchen",
+   "Electrical Device",
+   "Switch",
+   "White Board",
+   "Person",
+   "Food",
+   "Fruit",
+   "Pineapple",
+   "Plant",
+   "Produce",
+   "Cooking Pan",
+   "Cookware"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0025.jpg": {
+  "labels": [
+   "Electrical Device",
+   "Switch",
+   "Cooktop",
+   "Indoors",
+   "Kitchen",
+   "Food",
+   "Fruit",
+   "Pineapple",
+   "Plant",
+   "Produce",
+   "Cookware"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0026.jpg": {
+  "labels": [
+   "Baby",
+   "Person",
+   "Electrical Device",
+   "Switch",
+   "Plate",
+   "Cooking",
+   "Food",
+   "Cooking Pan",
+   "Cookware"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0027.jpg": {
+  "labels": [
+   "Cooking",
+   "Food",
+   "Stirring Food",
+   "Sauteing",
+   "Baby",
+   "Person"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0028.jpg": {
+  "labels": [
+   "Cooking",
+   "Sauteing",
+   "Food",
+   "Cooking Pan",
+   "Cookware"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0029.jpg": {
+  "labels": [
+   "Cooking",
+   "Sauteing",
+   "Food",
+   "Fruit",
+   "Pineapple",
+   "Plant",
+   "Produce",
+   "Cooking Pan",
+   "Cookware"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0030.jpg": {
+  "labels": [
+   "Cooking",
+   "Sauteing"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0031.jpg": {
+  "labels": [
+   "Cooking",
+   "Sauteing",
+   "Cooking Pan",
+   "Cookware"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0032.jpg": {
+  "labels": [
+   "Baby",
+   "Person",
+   "Food",
+   "Fritters",
+   "Cooking"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0033.jpg": {
+  "labels": [
+   "Food",
+   "Food Presentation",
+   "Chopping Board",
+   "Plate",
+   "Blade",
+   "Knife",
+   "Weapon",
+   "Cooking"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0034.jpg": {
+  "labels": [
+   "Food",
+   "Food Presentation",
+   "Plate",
+   "Fritters",
+   "Egg",
+   "Poached Egg"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0035.jpg": {
+  "labels": [
+   "Food",
+   "Food Presentation",
+   "Electrical Device",
+   "Switch",
+   "Fritters"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0036.jpg": {
+  "labels": [
+   "Electrical Device",
+   "Switch",
+   "Cooking Pan",
+   "Cookware",
+   "Food"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0037.jpg": {
+  "labels": [
+   "Adult",
+   "Female",
+   "Person",
+   "Woman",
+   "Head",
+   "Eating",
+   "Food",
+   "Face",
+   "Romantic"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0038.jpg": {
+  "labels": [
+   "Boy",
+   "Male",
+   "Person",
+   "Teen",
+   "Romantic",
+   "Head",
+   "Face",
+   "Celebrating"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0040.jpg": {
+  "labels": [
+   "Eating",
+   "Food",
+   "Person"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0041.jpg": {
+  "labels": [
+   "Eating",
+   "Food",
+   "Person",
+   "Cutlery",
+   "Spoon",
+   "Boy",
+   "Male",
+   "Teen",
+   "Face",
+   "Happy",
+   "Head",
+   "Laughing",
+   "Brush",
+   "Device",
+   "Tool",
+   "Toothbrush"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ },
+ "f_0042.jpg": {
+  "labels": [
+   "Face",
+   "Head",
+   "Person",
+   "Adult",
+   "Female",
+   "Woman",
+   "Body Part",
+   "Finger",
+   "Hand",
+   "Smoke",
+   "Happy",
+   "Smile",
+   "Smoking",
+   "Accessories",
+   "Jewelry",
+   "Necklace"
+  ],
+  "face_area": 0.0,
+  "keep": true
+ }
+}

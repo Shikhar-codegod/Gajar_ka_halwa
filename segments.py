@@ -1,8 +1,8 @@
 import json
 
-with open("halwa-test-2.json", encoding="utf-8") as f:
+with open("halwa-final-1.json", encoding="utf-8") as f:
     data = json.load(f)
-
+    
 items = data["results"]["items"]
 segments, words, start, last_end = [], [], None, None
 

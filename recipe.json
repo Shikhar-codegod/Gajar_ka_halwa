@@ -1,0 +1,345 @@
+{
+  "ingredients": [
+    {
+      "name": "गाजर (Carrots)",
+      "original_quote": "ये हमने गाजर छील ली है धो के और ये देखो एकदम बुरादा सा हो गया है।",
+      "quantity": {
+        "estimate": null,
+        "unit": null,
+        "range": null
+      },
+      "confidence": 0.5,
+      "basis": "spoken without exact quantity, bowl visible in frame f_0001",
+      "needs_confirmation": true
+    },
+    {
+      "name": "घी (Ghee)",
+      "original_quote": "अब इसमें डालेंगे अमूल वाला घी",
+      "quantity": {
+        "estimate": null,
+        "unit": null,
+        "range": null
+      },
+      "confidence": 0.5,
+      "basis": "spoken without exact total quantity",
+      "needs_confirmation": true
+    },
+    {
+      "name": "दूध मलाई वाला (Milk with Cream)",
+      "original_quote": "और ये 1.5 किलो दूध है जो हमने डाल दिया है।",
+      "quantity": {
+        "estimate": "1.5",
+        "unit": "kg",
+        "range": "1.5"
+      },
+      "confidence": 0.95,
+      "basis": "spoken (\"1.5 किलो\")",
+      "needs_confirmation": false
+    },
+    {
+      "name": "चीनी (Sugar)",
+      "original_quote": "अब हम डालेंगे इसमें चीनी, एक कटोरी",
+      "quantity": {
+        "estimate": "1",
+        "unit": "katori",
+        "range": "1"
+      },
+      "confidence": 0.5,
+      "basis": "spoken (\"एक कटोरी\")",
+      "needs_confirmation": true
+    },
+    {
+      "name": "इलायची (Cardamom powder)",
+      "original_quote": "अब डालेंगे इसमें एक चम्मच इलायची वो भी छोटी वाली चम्मच है",
+      "quantity": {
+        "estimate": "1",
+        "unit": "small spoon",
+        "range": "1"
+      },
+      "confidence": 0.5,
+      "basis": "spoken (\"एक चम्मच... छोटी वाली चम्मच\")",
+      "needs_confirmation": true
+    },
+    {
+      "name": "बादाम (Almonds)",
+      "original_quote": "अब डालेंगे इसमें बादाम",
+      "quantity": {
+        "estimate": null,
+        "unit": null,
+        "range": null
+      },
+      "confidence": 0.5,
+      "basis": "spoken without exact quantity, visual in frame f_0027",
+      "needs_confirmation": true
+    },
+    {
+      "name": "काजू (Cashews)",
+      "original_quote": "अब डालेंगे इसमें काजू",
+      "quantity": {
+        "estimate": null,
+        "unit": null,
+        "range": null
+      },
+      "confidence": 0.5,
+      "basis": "spoken without exact quantity, visual in frame f_0027",
+      "needs_confirmation": true
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "action": "Heat the kadhai on the stove until warm.",
+      "time_range": "9s-11s",
+      "original_quote": "कढ़ाई हमने रख दी है जो गरम हो चुकी है।",
+      "cues": [
+        {
+          "type": "texture",
+          "text": "Kadhai becomes hot/heated",
+          "original_quote": "जो गरम हो चुकी है",
+          "cue_frame": "f_0005"
+        }
+      ],
+      "quantities": [],
+      "evidence": "both"
+    },
+    {
+      "n": 2,
+      "action": "Add ghee to the heated kadhai.",
+      "time_range": "11s-18s",
+      "original_quote": "अब इसमें डालेंगे अमूल वाला घी",
+      "cues": [],
+      "quantities": [
+        {
+          "item": "ghee",
+          "estimate": null,
+          "unit": null,
+          "range": null,
+          "confidence": 0.5,
+          "basis": "visual spoon in frame f_0006",
+          "needs_confirmation": true
+        }
+      ],
+      "evidence": "both"
+    },
+    {
+      "n": 3,
+      "action": "Add all grated carrots into the kadhai.",
+      "time_range": "11s-18s",
+      "original_quote": "अब डालेंगे इसमें गाजर डली हुई वाली ऐसी पूरी डाल देते हैं।",
+      "cues": [],
+      "quantities": [],
+      "evidence": "both"
+    },
+    {
+      "n": 4,
+      "action": "Sauté the carrots in ghee for at least 5 minutes.",
+      "time_range": "18s-22s",
+      "original_quote": "अब इसको घी में भूंजेंगे गाजर को कम से कम 5 मिनट के लिए।",
+      "cues": [
+        {
+          "type": "time",
+          "text": "Sauté carrots in ghee for at least 5 minutes",
+          "original_quote": "कम से कम 5 मिनट के लिए",
+          "cue_frame": "f_0010"
+        }
+      ],
+      "quantities": [],
+      "evidence": "both"
+    },
+    {
+      "n": 5,
+      "action": "Add 1.5 kg milk with cream to the sautéed carrots.",
+      "time_range": "23s-29s",
+      "original_quote": "अब डालेंगे इसमें दूध मलाई वाला और ये 1.5 किलो दूध है जो हमने डाल दिया है।",
+      "cues": [],
+      "quantities": [
+        {
+          "item": "milk",
+          "estimate": "1.5",
+          "unit": "kg",
+          "range": "1.5",
+          "confidence": 0.95,
+          "basis": "spoken (\"1.5 किलो\")",
+          "needs_confirmation": false
+        }
+      ],
+      "evidence": "both"
+    },
+    {
+      "n": 6,
+      "action": "Add 1 bowl of sugar.",
+      "time_range": "29s-37s",
+      "original_quote": "अब हम डालेंगे इसमें चीनी, एक कटोरी",
+      "cues": [],
+      "quantities": [
+        {
+          "item": "sugar",
+          "estimate": "1",
+          "unit": "katori",
+          "range": "1",
+          "confidence": 0.5,
+          "basis": "spoken (\"एक कटोरी\")",
+          "needs_confirmation": true
+        }
+      ],
+      "evidence": "both"
+    },
+    {
+      "n": 7,
+      "action": "Add 1 small spoon of cardamom powder.",
+      "time_range": "29s-37s",
+      "original_quote": "अब डालेंगे इसमें एक चम्मच इलायची वो भी छोटी वाली चम्मच है देखो की इलायची में खुशबू ज्यादा होती है।",
+      "cues": [
+        {
+          "type": "smell",
+          "text": "Cardamom has strong aromatic fragrance",
+          "original_quote": "इलायची में खुशबू ज्यादा होती है",
+          "cue_frame": "f_0017"
+        }
+      ],
+      "quantities": [
+        {
+          "item": "cardamom powder",
+          "estimate": "1",
+          "unit": "small spoon",
+          "range": "1",
+          "confidence": 0.5,
+          "basis": "spoken (\"एक चम्मच... छोटी वाली चम्मच\")",
+          "needs_confirmation": true
+        }
+      ],
+      "evidence": "both"
+    },
+    {
+      "n": 8,
+      "action": "Mix everything together and let the halwa cook for 10 minutes.",
+      "time_range": "37s-41s",
+      "original_quote": "और इसको मिक्स कर देते हैं और हलवा को पकने में 10 मिनट लगेंगे।",
+      "cues": [
+        {
+          "type": "time",
+          "text": "Halwa takes 10 minutes to cook",
+          "original_quote": "हलवा को पकने में 10 मिनट लगेंगे",
+          "cue_frame": "f_0020"
+        }
+      ],
+      "quantities": [],
+      "evidence": "both"
+    },
+    {
+      "n": 9,
+      "action": "Place a fry pan or pan (spoken as 'fry dal') on the second burner.",
+      "time_range": "41s-47s",
+      "original_quote": "10 मिनट हो चुके हैं और ये गाजर का हलवा तैयार है और दूसरे चूल्हे पे हम रखेंगे फ्राई डाल।",
+      "cues": [
+        {
+          "type": "time",
+          "text": "10 minutes have elapsed and halwa base is cooked",
+          "original_quote": "10 मिनट हो चुके हैं और ये गाजर का हलवा तैयार है",
+          "cue_frame": "f_0024"
+        }
+      ],
+      "quantities": [],
+      "evidence": "both"
+    },
+    {
+      "n": 10,
+      "action": "Add 1 spoon of ghee to the fry pan and heat it.",
+      "time_range": "47s-51s",
+      "original_quote": "और इसमें एक चम्मच हमने घी डाल दिया है। घी गरम हो चूका है।",
+      "cues": [
+        {
+          "type": "texture",
+          "text": "Ghee is heated",
+          "original_quote": "घी गरम हो चूका है",
+          "cue_frame": "f_0025"
+        }
+      ],
+      "quantities": [
+        {
+          "item": "ghee",
+          "estimate": "1",
+          "unit": "spoon",
+          "range": "1",
+          "confidence": 0.5,
+          "basis": "spoken (\"एक चम्मच\")",
+          "needs_confirmation": true
+        }
+      ],
+      "evidence": "both"
+    },
+    {
+      "n": 11,
+      "action": "Add chopped almonds and cashews into the ghee and roast them.",
+      "time_range": "51s-57s",
+      "original_quote": "अब डालेंगे इसमें बादाम, अब डालेंगे इसमें काजू, अब घी में हम इनको भूंजेंगे। काजू बादाम भूंज चुके हैं।",
+      "cues": [
+        {
+          "type": "texture",
+          "text": "Nuts are roasted in ghee",
+          "original_quote": "काजू बादाम भूंज चुके हैं",
+          "cue_frame": "f_0028"
+        }
+      ],
+      "quantities": [],
+      "evidence": "both"
+    },
+    {
+      "n": 12,
+      "action": "Add the roasted nuts into the halwa and mix well.",
+      "time_range": "57s-62s",
+      "original_quote": "अब डालेंगे इसी हलुवा में और इन्हें भी हम करेंगे मिक्स। और ये हलवा कंप्लीट हो चूका है।",
+      "cues": [
+        {
+          "type": "texture",
+          "text": "Halwa cooking is completed",
+          "original_quote": "ये हलवा कंप्लीट हो चूका है",
+          "cue_frame": "f_0031"
+        }
+      ],
+      "quantities": [],
+      "evidence": "both"
+    },
+    {
+      "n": 13,
+      "action": "Serve the halwa by placing it into small bowls.",
+      "time_range": "62s-66s",
+      "original_quote": "और चलो कटोरी में रखते हैं। और ये हमने कटोरियों में रख लिया है।",
+      "cues": [],
+      "quantities": [],
+      "evidence": "both"
+    }
+  ],
+  "evidence_gaps": [
+    "Exact quantity of grated carrots is not specified.",
+    "Exact quantity of ghee added initially to the kadhai is not specified.",
+    "Quantities of cashews and almonds are not specified."
+  ],
+  "excluded_as_not_recipe": [
+    "आज बनाएँगे गाजर का हलवा आ जाओ उसकी रेसिपी दिखाते हैं।",
+    "अब रखेंगे ट्रे में। चम्मच रख देते हैं। और चलो लेके चलते हैं खुशबू के पास।",
+    "ले रबी गाजर का लहा ले खुशबू टेस्ट करके बताओ",
+    "बढ़िया अच्छा है मेरे चैनल को लाइक खोलो सब करो।"
+  ],
+  "transcript_doubts": [
+    {
+      "original": "फ्राई डाल",
+      "possible_readings": [
+        "fry pan / frying pan (फ्राई पैन)",
+        "fry dal"
+      ]
+    },
+    {
+      "original": "गाजर का लहा",
+      "possible_readings": [
+        "गाजर का हलवा (gajar ka halwa)"
+      ]
+    },
+    {
+      "original": "सब करो",
+      "possible_readings": [
+        "सब्सक्राइब करो (subscribe)"
+      ]
+    }
+  ]
+}

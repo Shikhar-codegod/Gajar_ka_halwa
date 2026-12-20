@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Andaaz Se: recipe from dadi's cooking</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f3f5f1;--ink:#1c2925;--mute:#58675f;--line:#d3dad4;--surface:#fff;--flag:#d99a0b;--flagbg:#fff3d1;--ok:#2b7a53;--cue:#b3432b}
+@media (prefers-color-scheme:dark){:root{--bg:#131a17;--ink:#e8eee9;--mute:#9aaaa2;--line:#2b3732;--surface:#1b2521;--flag:#efb232;--flagbg:#392e10;--ok:#5cb986;--cue:#e47e63}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.06rem/1.65 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif}
+main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+h1{font-size:2.3rem;line-height:1.15;font-weight:800;margin:0 0 .4rem}
+h2{font-size:1.35rem;font-weight:800;margin:2.8rem 0 .8rem}
+.sub{color:var(--mute);margin:0}
+.status{margin:1.2rem 0 0;padding:.7rem 1rem;border-left:4px solid var(--ok);background:var(--surface)}
+.status.todo{border-color:var(--flag);background:var(--flagbg)}
+ul.ing{list-style:none;margin:0;padding:0}
+.ing li{padding:.85rem 0;border-bottom:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.amt{font-weight:600;white-space:nowrap}
+.amt.done{color:var(--ok)}
+.quote{color:var(--mute);margin:.2rem 0 0;font-size:.98rem}
+.ask{margin-top:.6rem;padding:.7rem .9rem;background:var(--flagbg);border-left:4px solid var(--flag)}
+.ask p{margin:0 0 .5rem;font-weight:600}
+.ask form{display:flex;gap:.5rem;flex-wrap:wrap}
+input[type=text]{flex:1 1 10rem;font:inherit;padding:.45rem .6rem;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink)}
+button,.file{font:inherit;font-weight:600;padding:.45rem .9rem;border:1px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+ol.steps{list-style:none;margin:0;padding:0}
+.step{display:grid;grid-template-columns:3rem 1fr;gap:.5rem 1rem;padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.n{font-size:2.4rem;font-weight:800;line-height:1;color:var(--line)}
+.step h3{margin:0;font-size:1.15rem;font-weight:600}
+.cue{margin:.9rem 0 0;border-left:4px solid var(--cue);padding-left:.9rem}
+.cue b{color:var(--cue)}
+.cue img{display:block;width:100%;max-width:26rem;margin-top:.5rem;border-radius:4px;border:1px solid var(--line)}
+.qty{margin:.7rem 0 0;font-size:.98rem}
+.chip{display:inline-block;margin:.15rem .3rem .15rem 0;padding:.05rem .6rem;border:1px solid var(--line);border-radius:99px;background:var(--surface)}
+.chip.unsure{border-color:var(--flag);background:var(--flagbg)}
+.ev{color:var(--mute);font-size:.92rem;margin-top:.5rem}
+details{margin-top:1rem;color:var(--mute)}
+summary{cursor:pointer;font-weight:600}
+.empty{padding:2.5rem 1rem;text-align:center;background:var(--surface);border:1px dashed var(--line)}
+.bar{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:2rem}
+@media(max-width:34rem){h1{font-size:1.8rem}.step{grid-template-columns:2rem 1fr}.n{font-size:1.8rem}}
+@media print{.ask form,.bar{display:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const app = document.getElementById('app');
+let recipe = null;
+const amounts = {};   // user-confirmed amounts, keyed by ingredient name
+
+function h(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e[k] = v;
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) {
+    if (k == null || k === false) continue;
+    e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  }
+  return e;
+}
+
+const alias = {};
+function buildAliases() {
+  (recipe.ingredients || []).forEach(i => {
+    const parts = String(i.name || '').split(/[()]/).map(p => p.trim().toLowerCase()).filter(Boolean);
+    parts.forEach(p => { alias[p] = parts[0]; });
+  });
+}
+const keyOf = s => { const k = String(s || '').split(' (')[0].trim().toLowerCase(); return alias[k] || k; };
+const hasAmount = q => q && q.estimate !== null && q.estimate !== undefined && q.estimate !== '';
+const fmt = q => hasAmount(q) ? `${q.estimate} ${q.unit || ''}`.trim() : 'amount not stated';
+
+function unsure(item) { return item.needs_confirmation && amounts[keyOf(item.name || item.item)] === undefined; }
+
+function pendingKeys() {
+  const keys = new Set();
+  (recipe.ingredients || []).forEach(i => unsure(i) && keys.add(keyOf(i.name)));
+  (recipe.steps || []).forEach(s => (s.quantities || []).forEach(q => unsure(q) && keys.add(keyOf(q.item))));
+  return keys;
+}
+
+function askBox(key, quote) {
+  const input = h('input', { type: 'text', 'aria-label': 'Amount for ' + key, placeholder: 'For example: 1/4 teaspoon' });
+  const form = h('form', { onsubmit: ev => { ev.preventDefault(); if (input.value.trim()) { amounts[key] = input.value.trim(); render(); } } },
+    input, h('button', { type: 'submit' }, 'Save amount'));
+  return h('div', { class: 'ask' },
+    h('p', {}, 'We could not tell how much from the video.'),
+    quote ? h('p', { class: 'quote', lang: 'hi' }, 'She said: ' + quote) : null,
+    form);
+}
+
+function ingredientRow(i) {
+  const key = keyOf(i.name);
+  const confirmed = amounts[key];
+  const flagged = i.needs_confirmation && confirmed === undefined;
+  return h('li', {},
+    h('div', { class: 'row' },
+      h('span', {}, i.name),
+      h('span', { class: 'amt' + (confirmed ? ' done' : '') }, confirmed || (flagged ? 'amount unclear' : fmt(i.quantity)))),
+    i.original_quote && !flagged ? h('p', { class: 'quote', lang: 'hi' }, i.original_quote) : null,
+    flagged ? askBox(key, i.original_quote) : null);
+}
+
+function stepBlock(s) {
+  const cues = (s.cues || []).map(c => h('div', { class: 'cue' },
+    h('b', {}, c.type + ': '), c.text,
+    c.original_quote ? h('p', { class: 'quote', lang: 'hi' }, c.original_quote) : null,
+    c.cue_frame ? h('img', { src: 'frames/' + c.cue_frame, alt: 'Video frame showing: ' + c.text, loading: 'lazy', onerror: ev => ev.target.remove() }) : null));
+  const qs = (s.quantities || []).map(q => {
+    const key = keyOf(q.item), c = amounts[key], flagged = q.needs_confirmation && c === undefined;
+    return h('span', { class: 'chip' + (flagged ? ' unsure' : '') }, `${q.item}: ${c || (flagged ? 'to confirm' : fmt(q))}`);
+  });
+  return h('li', { class: 'step' },
+    h('div', { class: 'n', 'aria-hidden': 'true' }, s.n),
+    h('div', {},
+      h('h3', {}, s.action),
+      s.original_quote ? h('p', { class: 'quote', lang: 'hi' }, s.original_quote) : null,
+      cues,
+      qs.length ? h('p', { class: 'qty' }, qs) : null,
+      h('p', { class: 'ev' }, 'Based on: ' + ({ both: 'her words and the video', speech: 'her words', visual: 'the video only' }[s.evidence] || 'unknown') +
+        (s.time_range ? ' (' + s.time_range + ')' : ''))));
+}
+
+function download() {
+  const copy = JSON.parse(JSON.stringify(recipe));
+  const apply = (o, k) => { if (amounts[k] !== undefined) { o.estimate = amounts[k]; o.needs_confirmation = false; o.confidence = 1; o.basis = 'confirmed by user'; } };
+  (copy.ingredients || []).forEach(i => { i.quantity = i.quantity || {}; apply(i.quantity, keyOf(i.name)); if (amounts[keyOf(i.name)] !== undefined) i.needs_confirmation = false; });
+  (copy.steps || []).forEach(s => (s.quantities || []).forEach(q => apply(q, keyOf(q.item))));
+  const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(copy, null, 2)], { type: 'application/json' })), download: 'recipe_confirmed.json' });
+  a.click();
+}
+
+function render() {
+  buildAliases();
+  const left = pendingKeys().size, ings = recipe.ingredients || [], steps = recipe.steps || [];
+  const doubts = recipe.transcript_doubts || [], gaps = recipe.evidence_gaps || [], skipped = recipe.excluded_as_not_recipe || [];
+  app.replaceChildren(
+    h('h1', {}, recipe.title || 'Recipe from the video'),
+    h('p', { class: 'sub' }, 'Written from what she said and what she did, with the video frames that show each sign to look for.'),
+    h('div', { class: 'status' + (left ? ' todo' : ''), role: 'status' },
+      left ? `${left} amount${left > 1 ? 's' : ''} below need your check before you cook.` : 'Every amount is confirmed or clearly stated.'),
+    h('h2', {}, 'What you need'),
+    h('ul', { class: 'ing' }, ings.map(ingredientRow)),
+    h('h2', {}, 'How to make it'),
+    h('ol', { class: 'steps' }, steps.map(stepBlock)),
+    gaps.length || doubts.length ? h('h2', {}, 'What we could not tell') : null,
+    gaps.length ? h('ul', {}, gaps.map(g => h('li', {}, g))) : null,
+    doubts.length ? h('details', {}, h('summary', {}, 'Words we were not sure we heard'),
+      h('ul', {}, doubts.map(d => h('li', {}, `${d.original_word || d.original}: could be ${(d.possible_readings || []).join(', ')}`)))) : null,
+    skipped.length ? h('details', {}, h('summary', {}, 'Left out because it was not part of the recipe'),
+      h('ul', {}, skipped.map(x => h('li', {}, x)))) : null,
+    h('div', { class: 'bar' },
+      h('button', { onclick: download }, 'Save confirmed recipe'),
+      h('button', { class: 'ghost', onclick: () => window.print() }, 'Print')));
+}
+
+function showPicker() {
+  const input = h('input', { type: 'file', accept: '.json,application/json', 'aria-label': 'Choose recipe.json' });
+  input.onchange = () => {
+    const f = input.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => { try { recipe = JSON.parse(r.result); render(); } catch (e) { alert('That file is not valid JSON.'); } };
+    r.readAsText(f);
+  };
+  app.replaceChildren(h('div', { class: 'empty' },
+    h('h1', {}, 'Andaaz Se'),
+    h('p', {}, 'Choose the recipe.json that make_recipe.py created. Keep this page in the same folder as the frames folder so the photos show.'),
+    input));
+}
+
+fetch('recipe.json').then(r => { if (!r.ok) throw 0; return r.json(); })
+  .then(j => { recipe = j; render(); })
+  .catch(showPicker);
+</script>
+</body>
+</html>
